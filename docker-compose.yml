@@ -1,0 +1,20 @@
+name: training-record
+services:
+  training:
+    build: .
+    container_name: training-record
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8083:8000"
+    environment:
+      BACKUP_DIR: /app/backups
+      # 選用：同步 Apple 健康體重時取消下一行與下方掛載的註解（見 README「同步體重」）
+      # HEALTH_DIR: /healthall
+    volumes:
+      - training_data:/app/data
+      - ./data/daily-backups:/app/backups
+      # - ./health:/healthall:ro
+volumes:
+  training_data:
+    name: ${TRAINING_VOLUME:-training-record_training_data}
